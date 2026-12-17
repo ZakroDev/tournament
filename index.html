@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Year Poker Championship</title>
+  <meta name="description" content="The New Year Poker Championship is coming soon. Tournament details, blind structure, prizes and a beginner's guide to Texas Hold'em.">
+  <meta name="theme-color" content="#073c25">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#details">Skip to tournament details</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-chip" aria-hidden="true"></span>
+        <span class="brand-text"><span data-bind="name">New Year Poker Championship</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#details">Details</a>
+        <a href="#structure">Structure</a>
+        <a href="#prizes">Prizes</a>
+        <a href="#learn">Learn to play</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero felt" aria-labelledby="hero-title">
+      <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="badge"><span class="badge-dot" aria-hidden="true"></span>Coming soon</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-title-main" data-bind="name">New Year Poker Championship</span>
+            <span class="hero-year" data-bind="edition">2027</span>
+          </h1>
+          <p class="hero-tagline" data-bind="tagline"></p>
+          <p class="hero-when" id="hero-when"></p>
+
+          <div class="countdown" id="countdown" role="timer" aria-label="Time until the tournament starts">
+            <div class="cd-unit"><div class="chip"><span class="chip-inner"><span class="cd-num" data-unit="d">00</span></span></div><span class="cd-label">Days</span></div>
+            <div class="cd-unit"><div class="chip chip-white"><span class="chip-inner"><span class="cd-num" data-unit="h">00</span></span></div><span class="cd-label">Hours</span></div>
+            <div class="cd-unit"><div class="chip"><span class="chip-inner"><span class="cd-num" data-unit="m">00</span></span></div><span class="cd-label">Minutes</span></div>
+            <div class="cd-unit"><div class="chip chip-white"><span class="chip-inner"><span class="cd-num" data-unit="s">00</span></span></div><span class="cd-label">Seconds</span></div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-red" href="#details">Tournament details</a>
+            <a class="btn btn-ghost" href="#learn">New to poker? Start here</a>
+            <button class="btn btn-ghost" id="add-cal" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2Zm12 8H5v9h14v-9ZM5 6v2h14V6H5Z"/></svg>
+              Add to calendar
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="fan" id="hero-fan"></div>
+          <div class="chip-stacks">
+            <div class="stack stack-red"></div>
+            <div class="stack stack-white"></div>
+            <div class="stack stack-green"></div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#details" aria-label="Scroll to details"><span></span></a>
+    </section>
+
+    <!-- ============ DETAILS ============ -->
+    <section class="section section-dark" id="details" aria-labelledby="details-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="suits" aria-hidden="true">♠ <i>♥</i> ♣ <i>♦</i></p>
+          <h2 id="details-title">Tournament details</h2>
+          <p class="section-lead">Everything you need to know before you take your seat.</p>
+        </header>
+        <div class="info-grid" id="info-grid"></div>
+        <div class="callout" id="reg-note">
+          <span class="callout-icon" aria-hidden="true">♦</span>
+          <p><strong>How to join:</strong> <span data-bind="registrationNote"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STRUCTURE ============ -->
+    <section class="section felt" id="structure" aria-labelledby="structure-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="suits" aria-hidden="true">♠ <i>♥</i> ♣ <i>♦</i></p>
+          <h2 id="structure-title">Blind structure</h2>
+          <p class="section-lead" id="structure-lead"></p>
+        </header>
+        <div class="table-scroll">
+          <table class="blinds-table">
+            <thead>
+              <tr><th scope="col">Level</th><th scope="col">Small blind</th><th scope="col">Big blind</th><th scope="col">BB ante</th><th scope="col">Starts at</th></tr>
+            </thead>
+            <tbody id="blinds-body"></tbody>
+          </table>
+        </div>
+        <p class="fine-print">The tournament director may adjust the structure on the day. BB ante: the player in the big blind pays the ante for the whole table.</p>
+      </div>
+    </section>
+
+    <!-- ============ PRIZES ============ -->
+    <section class="section section-dark" id="prizes" aria-labelledby="prizes-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="suits" aria-hidden="true">♠ <i>♥</i> ♣ <i>♦</i></p>
+          <h2 id="prizes-title">Prizes</h2>
+          <p class="section-lead" id="prizes-lead"></p>
+        </header>
+        <div class="podium" id="podium"></div>
+        <ol class="payout-list" id="payout-list"></ol>
+        <p class="fine-print" id="prizes-fine"></p>
+      </div>
+    </section>
+
+    <!-- ============ LEARN ============ -->
+    <section class="section felt" id="learn" aria-labelledby="learn-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="suits" aria-hidden="true">♠ <i>♥</i> ♣ <i>♦</i></p>
+          <h2 id="learn-title">Learn to play</h2>
+          <p class="section-lead">Never played before? Walk through a real hand step by step, then see how a tournament works from first hand to final table.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Tutorial">
+          <button class="tab" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="true">Rules &amp; game flow</button>
+          <button class="tab" role="tab" id="tab-format" aria-controls="panel-format" aria-selected="false" tabindex="-1">Tournament format</button>
+        </div>
+
+        <!-- ---------- Rules & game flow ---------- -->
+        <div class="tab-panel" role="tabpanel" id="panel-rules" aria-labelledby="tab-rules">
+          <div class="walk">
+            <div class="walk-stage">
+              <div class="poker-table" id="poker-table">
+                <div class="table-rail"><div class="table-felt"></div></div>
+                <div class="table-center">
+                  <div class="pot" id="pot"></div>
+                  <div class="board" id="board"></div>
+                </div>
+                <!-- seats and bets are added by main.js -->
+              </div>
+            </div>
+
+            <div class="walk-panel">
+              <p class="walk-count" id="walk-count">Step 1 of 8</p>
+              <h3 class="walk-title" id="walk-title"></h3>
+              <div class="walk-body" id="walk-body" aria-live="polite"></div>
+              <ol class="walk-log" id="walk-log"></ol>
+              <div class="walk-controls">
+                <button class="btn btn-ghost btn-sm" id="walk-prev" type="button">&larr; Back</button>
+                <div class="walk-dots" id="walk-dots" role="group" aria-label="Jump to step"></div>
+                <button class="btn btn-red btn-sm" id="walk-next" type="button">Next &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-title">Your options when it's your turn</h3>
+          <div class="action-grid">
+            <article class="action-card"><h4>Check</h4><p>Pass the action without betting. Only possible when nobody has bet yet in this round.</p></article>
+            <article class="action-card"><h4>Bet</h4><p>Put chips in when nobody has bet yet. Everyone else must call, raise or fold.</p></article>
+            <article class="action-card"><h4>Call</h4><p>Match the current bet to stay in the hand.</p></article>
+            <article class="action-card"><h4>Raise</h4><p>Increase the current bet. A raise must be at least the size of the previous bet or raise.</p></article>
+            <article class="action-card"><h4>Fold</h4><p>Give up your cards and any chips you've already put in. You're out until the next hand.</p></article>
+            <article class="action-card"><h4>All-in</h4><p>Bet every chip you have. You can only win from each player as much as you put in.</p></article>
+          </div>
+
+          <details class="ref">
+            <summary>Quick reference: which hand wins? <span class="ref-hint">(strongest first)</span></summary>
+            <ol class="ref-list">
+              <li><b>Royal flush</b> <span>A K Q J 10, all the same suit</span></li>
+              <li><b>Straight flush</b> <span>Five in a row, all the same suit</span></li>
+              <li><b>Four of a kind</b> <span>Four cards of the same rank</span></li>
+              <li><b>Full house</b> <span>Three of a kind plus a pair</span></li>
+              <li><b>Flush</b> <span>Any five cards of the same suit</span></li>
+              <li><b>Straight</b> <span>Five in a row, mixed suits</span></li>
+              <li><b>Three of a kind</b> <span>Three cards of the same rank</span></li>
+              <li><b>Two pair</b> <span>Two different pairs</span></li>
+              <li><b>One pair</b> <span>Two cards of the same rank</span></li>
+              <li><b>High card</b> <span>None of the above, so the highest card plays</span></li>
+            </ol>
+          </details>
+        </div>
+
+        <!-- ---------- Tournament format ---------- -->
+        <div class="tab-panel" role="tabpanel" id="panel-format" aria-labelledby="tab-format" hidden>
+          <ol class="format-steps" id="format-steps"></ol>
+
+          <div class="pressure" id="pressure">
+            <div class="pressure-head">
+              <div>
+                <h3>Why rising blinds matter</h3>
+                <p>Drag through the levels to watch a starting stack shrink in big blinds if it never wins a pot.</p>
+              </div>
+              <output class="pressure-level" id="p-level" for="p-range">Level 1</output>
+            </div>
+            <input class="range" type="range" id="p-range" min="1" value="1" aria-label="Blind level">
+            <div class="pressure-stats">
+              <div><span class="k">Blinds</span><span class="v" id="p-blinds"></span></div>
+              <div><span class="k">BB ante</span><span class="v" id="p-ante"></span></div>
+              <div><span class="k">Clock</span><span class="v" id="p-time"></span></div>
+            </div>
+            <div class="meter" aria-hidden="true"><div class="meter-fill" id="p-fill"></div></div>
+            <p class="pressure-note" id="p-note"></p>
+          </div>
+
+          <h3 class="sub-title">Tournament etiquette</h3>
+          <ul class="etiquette">
+            <li><b>Act in turn.</b> Wait until the action reaches you before you bet, call or fold.</li>
+            <li><b>Say it out loud.</b> A spoken action ("raise", "call") is binding, so announce before moving chips.</li>
+            <li><b>One-chip rule.</b> Putting in a single oversized chip without saying "raise" counts as a call.</li>
+            <li><b>Keep chips visible.</b> Stack your chips neatly so other players can estimate your stack.</li>
+            <li><b>Cards speak.</b> At showdown, the best hand wins even if a player misreads it, so always show both cards.</li>
+            <li><b>One player per hand.</b> No advice and no talking about a hand while it's being played.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section-dark" id="faq" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <header class="section-head">
+          <p class="suits" aria-hidden="true">♠ <i>♥</i> ♣ <i>♦</i></p>
+          <h2 id="faq-title">Questions &amp; answers</h2>
+        </header>
+        <div class="faq" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-brand"><span class="brand-chip" aria-hidden="true"></span> <span data-bind="name"></span> <span data-bind="edition"></span></p>
+      <p class="footer-note"><span class="age-badge" id="age-badge">18+</span> Please play responsibly. Poker is a game of skill and chance.</p>
+    </div>
+  </footer>
+</body>
+</html>
